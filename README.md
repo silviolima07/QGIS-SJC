@@ -1,4 +1,8 @@
-# Densidade da população de 60 anos ou mais em São José dos Campos
+# QGIS
+
+## Tema: Densidade da população de 60 anos ou mais em São José dos Campos
+
+## Referência: https://www.ead.pr.gov.br/my/courses.php
 
 Estudo introdutório de Sistema de Informação Geográfica (SIG), feito por Silvio Lima no QGIS com dados do Censo Demográfico 2022. O objetivo foi mapear a densidade da população de 60 anos ou mais por setor censitário nas áreas urbanas e rurais do município.
 
