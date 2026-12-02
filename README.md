@@ -49,3 +49,38 @@ As cores mostram as diferenças de densidade dentro de cada grupo. Para comparar
 - Mapa de fundo © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Esta versão reúne a documentação do estudo. O CSV original, o projeto do QGIS e o mapa exportado poderão ser acrescentados quando os arquivos estiverem disponíveis.
+
+## Localização das Casas do Idoso e análise espacial
+
+O estudo foi ampliado com a localização das quatro Casas do Idoso de São José dos Campos: Centro, Norte, Sul e Leste.
+
+Foram criadas áreas de influência (buffers) com raios de 500, 1.000 e 2.000 metros, utilizando o sistema de referência SIRGAS 2000 / UTM 23S (EPSG:31983).
+
+### Mapa temático
+
+![Distribuição da população idosa e áreas de influência das Casas do Idoso](mapas/densidade_idosos_sjc.png)
+
+### Resultados preliminares
+
+- Concentração das quatro unidades nas áreas urbanizadas do município.
+- Sobreposição parcial das áreas de influência de 2.000 metros entre unidades vizinhas.
+- Identificação de setores rurais com densidade moderada e alta de idosos fora das áreas de influência consideradas.
+- Identificação de 98 setores censitários sem informação de densidade, sendo 80 urbanos e 18 rurais.
+
+### Limitações
+
+Os buffers representam distâncias em linha reta, não considerando a malha viária, o transporte público, o tempo de deslocamento ou a capacidade de atendimento das unidades.
+
+A população potencialmente atendida ainda não foi quantificada.
+
+### Trabalhos futuros
+
+- Estimar a população idosa dentro e fora das áreas de influência.
+- Investigar a aplicação de Machine Learning na projeção demográfica.
+- Desenvolver uma metodologia de apoio à localização de equipamentos públicos, replicável em outros municípios.
+
+### Reprodução do estudo
+
+O repositório disponibiliza o projeto QGIS, o GeoPackage, as coordenadas das Casas do Idoso e o mapa temático.
+
+Para reproduzir o estudo, clone o repositório e abra o arquivo `projeto/Censo_2022.qgz` no QGIS. Os caminhos das camadas foram configurados como relativos.
