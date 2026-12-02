@@ -1,2 +1,51 @@
-# QGIS-SJC
-Densidade demográfica de idosos em São José dos Campos - Áreas urbana e rural
+# Densidade da população de 60 anos ou mais em São José dos Campos
+
+Estudo introdutório de Sistema de Informação Geográfica (SIG), feito por Silvio Lima no QGIS com dados do Censo Demográfico 2022. O objetivo foi mapear a densidade da população de 60 anos ou mais por setor censitário nas áreas urbanas e rurais do município.
+
+## Etapas do estudo
+
+1. **Coleta.** A primeira tentativa foi obter os dados demográficos pela API do IBGE. A tentativa não forneceu os dados necessários para o estudo. O endpoint consultado e o motivo da falha não foram registrados. O trabalho prosseguiu com o download de um CSV do IBGE.
+2. **Preparação no QGIS.** Foram usadas a tabela demográfica do CSV e a camada com os limites dos setores censitários de São José dos Campos. Os registros demográficos foram associados aos respectivos setores para permitir a análise no mapa.
+3. **Cálculo.** O campo `pop_60_mais` fornece o número de pessoas de 60 anos ou mais. O campo `area_km2` fornece a área do setor em quilômetros quadrados. O resultado foi registrado em `dens_idosos`, em pessoas de 60 anos ou mais por km².
+4. **Conferência.** A divisão foi refeita manualmente em um setor urbano e um rural. Os dois resultados conferiram com a tabela após arredondamento para duas casas decimais.
+5. **Simbologia.** As camadas urbana e rural receberam cinco classes graduadas cada, com faixas próprias. Os setores sem informação de densidade foram destacados em cinza.
+6. **Layout.** O mapa final foi montado no QGIS com título, escala gráfica, seta de norte, legenda separada por área e créditos do IBGE e do OpenStreetMap.
+
+## Cálculo e conferência
+
+A expressão abaixo permite reproduzir a divisão na Calculadora de campo do QGIS. Área nula ou inválida produz um valor nulo. Se a quantidade de pessoas for zero e a área for válida, a densidade será zero.
+
+```qgis
+CASE
+  WHEN "area_km2" > 0
+  THEN "pop_60_mais" / "area_km2"
+END
+```
+
+| Área | Pessoas de 60 anos ou mais | Área do setor (km²) | Densidade conferida (pessoas/km²) |
+| --- | ---: | ---: | ---: |
+| Urbana | 28 | 9,856800250750672 | 2,84 |
+| Rural | 9 | 3,438848060073818 | 2,62 |
+
+Os exemplos verificam a divisão em dois registros. A área dos polígonos não foi validada de forma independente nesses exemplos.
+
+## Leitura do mapa
+
+Faixas exibidas nos rótulos do layout final, com arredondamento.
+
+| Classe | Setores urbanos | Setores rurais |
+| --- | ---: | ---: |
+| 1 | 0 a 1475 | 0 a 2,2 |
+| 2 | 1475 a 4650 | 2,2 a 7,8 |
+| 3 | 4650 a 10441 | 7,8 a 19,9 |
+| 4 | 10441 a 20658 | 19,9 a 110,9 |
+| 5 | 20658 a 37875 | 110,9 a 202 |
+
+As cores mostram as diferenças de densidade dentro de cada grupo. Para comparar setores urbanos e rurais, consulte os valores numéricos. A densidade por km² mede a concentração espacial da população de 60 anos ou mais. A proporção de idosos na população total é outro indicador.
+
+## Fontes
+
+- Dados demográficos e limites dos setores censitários do [IBGE — Censo Demográfico 2022](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html).
+- Mapa de fundo © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+Esta versão reúne a documentação do estudo. O CSV original, o projeto do QGIS e o mapa exportado poderão ser acrescentados quando os arquivos estiverem disponíveis.
