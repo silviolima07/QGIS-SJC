@@ -83,6 +83,22 @@ A população potencialmente atendida ainda não foi quantificada.
 - Investigar a aplicação de Machine Learning na projeção demográfica.
 - Desenvolver uma metodologia de apoio à localização de equipamentos públicos, replicável em outros municípios.
 
+### Próximos passos — investigação das bases nacionais do SUAS
+
+**Prioridade imediata:** verificar se os dados nacionais permitem avançar no estudo das Casas do Idoso sem depender de solicitações individuais à prefeitura, tornando a metodologia replicável em outros municípios.
+
+- [ ] Acessar o [Censo SUAS — Bases e Resultados](https://aplicacoes.mds.gov.br/snas/vigilancia/), o [Observatório do Censo SUAS 2024](https://paineis.mds.gov.br/public/extensions/observatorio-do-censo-suas-2024/index.html) e o [CadSUAS](https://aplicacoes.mds.gov.br/cadsuas).
+- [ ] Obter as bases nacionais de Centros de Convivência em CSV/XLSX, com seus dicionários, verificando as edições mais recentes e as séries históricas.
+- [ ] Filtrar São José dos Campos (código IBGE 3549904) e identificar as quatro Casas do Idoso: Centro, Norte, Sul e Leste, conferindo nomes, endereços e identificadores com os dados do QGIS.
+- [ ] Verificar quais variáveis públicas estão disponíveis: capacidade, usuários distintos, atendimentos, faixa etária, atividades, equipes, origem territorial dos usuários e histórico. Investigar CRAS e SISC para complementar o levantamento.
+- [ ] Avaliar qualidade, cobertura e lacunas das bases e determinar quais informações podem ser obtidas sem depender da prefeitura. Solicitar dados municipais agregados apenas quando indispensáveis.
+- [ ] Identificar municípios brasileiros com serviços equivalentes e avaliar a replicabilidade da metodologia.
+- [ ] Integrar os registros validados ao QGIS e, em etapa posterior, analisar os censos históricos, acessibilidade pela rede viária, projeções demográficas e otimização da localização de equipamentos.
+
+O relatório municipal de 2020 identificado na pesquisa anterior registra as quatro Casas do Idoso na categoria Centro de Convivência do CadSUAS. Os dados individuais atuais e a capacidade de atendimento ainda precisam ser extraídos e conferidos.
+
+**Documentação complementar:** [Inteligência geoespacial aplicada ao envelhecimento populacional](docs/pesquisa_inteligencia_geoespacial_idosos.md) — descobertas, referências, inventário das bases, hipóteses de pesquisa, proposta de produto e roteiro de trabalho.
+
 ### Reprodução do estudo
 
 O repositório disponibiliza o projeto QGIS, o GeoPackage, as coordenadas das Casas do Idoso e o mapa temático.
