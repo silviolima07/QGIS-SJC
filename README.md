@@ -99,6 +99,22 @@ O relatório municipal de 2020 identificado na pesquisa anterior registra as qua
 
 **Documentação complementar:** [Inteligência geoespacial aplicada ao envelhecimento populacional](docs/pesquisa_inteligencia_geoespacial_idosos.md) — descobertas, referências, inventário das bases, hipóteses de pesquisa, proposta de produto e roteiro de trabalho.
 
+### Etapa planejada — ilhas de calor e exposição térmica da população idosa
+
+**Status:** a desenvolver (registrada em 12/12/2026).
+
+Acrescentar uma camada de ilhas de calor urbanas ao mapa de densidade da população de 60 anos ou mais, relacionando os indicadores térmicos aos setores censitários do Censo 2022 e às áreas de influência das quatro Casas do Idoso.
+
+- [ ] Obter e validar dados térmicos de São José dos Campos na [UrbVerde — USP](https://urbverde.iau.usp.br/mapa) ou no [MapBiomas — Ilhas de calor](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/classificacao-da-ilha-de-calor/).
+- [ ] Verificar período, resolução, formato de exportação e compatibilidade com a malha censitária de 2022.
+- [ ] Importar a camada no QGIS, realizar junção por setor censitário ou estatísticas zonais e validar os resultados.
+- [ ] Identificar setores com maior concentração de idosos, maior intensidade térmica e eventual ausência de cobertura pelos buffers de 2 km das Casas do Idoso.
+- [ ] Gerar mapa temático, tabela de indicadores, documentação das fontes e metodologia reproduzível.
+
+O produto indicará exposição potencial, não impacto comprovado na saúde. Séries históricas e integração com dados de saúde poderão ser investigadas posteriormente, após avaliação da viabilidade e da compatibilidade temporal e espacial.
+
+**Documentação da etapa:** [Análise da exposição térmica da população idosa](docs/analise_exposicao_termica_idosos.md) — objetivos, fontes de dados, roteiro, indicadores e limitações. Os arquivos térmicos ainda não foram baixados nem integrados ao projeto.
+
 ### Reprodução do estudo
 
 O repositório disponibiliza o projeto QGIS, o GeoPackage, as coordenadas das Casas do Idoso e o mapa temático.
