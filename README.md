@@ -49,6 +49,8 @@ As cores mostram as diferenças de densidade dentro de cada grupo. Para comparar
 
 ## Fontes
 
+**Registro de proveniência e reprodutibilidade:** [Fontes de dados e procedimentos de extração](docs/fontes_de_dados.md) — URLs, datas de referência, arquivos, comandos, validações e pendências (atualizado em 28/12/2026).
+
 - Dados demográficos e limites dos setores censitários do [IBGE — Censo Demográfico 2022](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html).
 - Mapa de fundo © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
