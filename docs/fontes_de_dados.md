@@ -84,6 +84,23 @@ Fontes municipais complementares a investigar: [Portal Árvores](https://arvores
 - [UrbVerde](https://urbverde.iau.usp.br/mapa): indisponível na tentativa do pesquisador; não assumir falha permanente.
 - Alternativa futura: Landsat 5 (2010), Landsat 8/9 (2022), temperatura de superfície (LST), com máscaras, períodos sazonais comparáveis e metodologia a validar. Cobertura do solo e declividade não são, por si, medições de temperatura.
 
+### Vegetação urbana — Coleção 11, São José dos Campos, 2022
+
+- Fonte: [MapBiomas — Vegetação urbana](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/vegetacao-urbana/) e [plataforma](https://plataforma.brasil.mapbiomas.org/).
+- Obtenção: 28/12/2026, via plataforma MapBiomas, Criar análise → território São José dos Campos/SP → Urbano / Vegetação urbana → ano 2022 → exportação do raster. Captura da interface indicava Coleção 11 e municípios IBGE 2025 como recorte; não confundir o ano do recorte territorial com o ano da vegetação.
+- ZIP: `mapbioma_sjc_vegetacao_urbana_2022.zip` (61.527 bytes), SHA-256 `89a4ab535d510798eed5492c65fbba116683807a9a535bcf4a0fa704db7d1355`.
+- Arquivos internos: `2022_urbano-copia-5a0coe_vegetacao-urbana-s2sl02_b2273816-5935-40a4-b2b1-7db710b81136.tif` e seu `.tif.aux.xml`, que contém os nomes das classes. Preservar ambos ao descompactar.
+- Validação com GDAL: GeoTIFF de uma banda, 1.474 colunas × 1.854 linhas, EPSG:4326, pixel de 0,00026949458523585647 grau nos dois eixos (aproximadamente 30 m na direção norte-sul; distância leste-oeste depende da latitude), origem (-46.11348797429264, -22.81163866187431), NoData = 0.
+- Contagem bruta: 251.582 pixels classificados; 2.481.214 pixels NoData. Classes conforme legenda incorporada:
+
+| Código | Classe | Pixels |
+| --- | --- | ---: |
+| 1 | Vegetação intraurbana | 2.807 |
+| 2 | Maciços vegetais urbanos e vegetação periurbana | 88.716 |
+| 3 | Área urbanizada não vegetada | 160.059 |
+
+Não tratar NoData como área sem vegetação. Para juntar ao estudo, reprojetar para EPSG:31983 usando vizinho mais próximo (classes categóricas), definir a grade de análise e conferir a sobreposição com os setores. Contagens na grade geográfica não são diretamente hectares, nem proporções da área municipal total. Vegetação urbana 2010 ainda pendente.
+
 ## 4. NASA SRTM — topografia e declividade via Google Earth Engine
 
 - [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
