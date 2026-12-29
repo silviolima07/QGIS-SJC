@@ -103,6 +103,10 @@ Fontes municipais complementares a investigar: [Portal Árvores](https://arvores
 
 Não tratar NoData como área sem vegetação. Para juntar ao estudo, reprojetar para EPSG:31983 usando vizinho mais próximo (classes categóricas), definir a grade de análise e conferir a sobreposição com os setores. Contagens na grade geográfica não são diretamente hectares, nem proporções da área municipal total. Vegetação urbana 2010 ainda pendente.
 
+### Plano de extração térmica Landsat — 29/12/2026
+
+Script de exportação: [scripts/exportar_lst_landsat_gee.js](../scripts/exportar_lst_landsat_gee.js), preparado e ainda não executado/validado. Fonte USGS via GEE: [Landsat 5 C2 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2), [Landsat 8 C2 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2), limite fixo [IBGE 2025](https://developers.google.com/earth-engine/datasets/catalog/IBGE_MUNICIPIOS_V2025). Mantém Landsat 8 sozinho em 2022 no primeiro teste para evitar combinar diferentes frequências de aquisição; Landsat 9 é alternativa a avaliar. Verão: outubro do ano anterior a março; inverno: abril a setembro. Mediana dos pixels válidos em °C, máscara QA_PIXEL bits 0–5, produto L2SP; exportação de duas bandas (LST_C, N_OBS), NoData -9999 e grade EPSG:31983 alinhada ao SRTM. O pixel exportado de 30 m não representa a resolução térmica nativa. Avaliar cobertura, número de observações, incerteza e comparabilidade de sensores antes de inferir tendências. Referência acadêmica local: Ferreira, Pereira e Labaki (2021), [DOI 10.1590/s1678-86212021000100504](https://doi.org/10.1590/s1678-86212021000100504); o script não reproduz exatamente o método do artigo. A classificação de ilhas de calor requer definição adicional de referência térmica urbana/não urbana.
+
 ## 4. NASA SRTM — topografia e declividade via Google Earth Engine
 
 - [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
