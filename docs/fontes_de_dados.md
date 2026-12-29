@@ -1,6 +1,6 @@
 # Registro de fontes e reprodutibilidade — QGIS-SJC
 
-**Atualizado em:** 28/12/2026 (horário de Brasília)  
+**Atualizado em:** 29/12/2026 (horário de Brasília)  
 **Município-piloto:** São José dos Campos/SP — código IBGE 3549904.  
 **Objetivo:** preservar a origem, o período de referência, a extração e a validação dos dados do estudo de acessibilidade da população 60+ a equipamentos públicos e exposição térmica.  
 **Regra:** distinguir data de observação, publicação, download e processamento. A data de download não substitui a data de referência.
@@ -83,6 +83,8 @@ Fontes municipais complementares a investigar: [Portal Árvores](https://arvores
 - Asset GEE consultado: `projects/mapbiomas-public/assets/brazil/lulc/collection10_1/mapbiomas_brazil_collection10_1_urban_heat_island_classification_v1`. Retornou erro de inexistência ou ausência de acesso; raster ainda não obtido.
 - [UrbVerde](https://urbverde.iau.usp.br/mapa): indisponível na tentativa do pesquisador; não assumir falha permanente.
 - Alternativa futura: Landsat 5 (2010), Landsat 8/9 (2022), temperatura de superfície (LST), com máscaras, períodos sazonais comparáveis e metodologia a validar. Cobertura do solo e declividade não são, por si, medições de temperatura.
+
+**Atualização de 29/12/2026 — classificação térmica:** [visualização de São José dos Campos na plataforma MapBiomas](https://plataforma.mapbiomas.org/projects/mapbiomas/brazil?tl%5Bid%5D=24&tl%5BthemeKey%5D=urbano-copia-5a0coe&tl%5BsubthemeKey%5D=urbano-copia-5a0coe_heat-island-classification-v3msg1&tl%5BpixelValues%5D%5B%5D=1&tl%5BpixelValues%5D%5B%5D=2&tl%5BpixelValues%5D%5B%5D=3&tl%5BlegendKey%5D=urban-heat-island-classification-84432o&t%5BregionKey%5D=brazil&t%5Bids%5D%5B%5D=b2273816-5935-40a4-b2b1-7db710b81136&t%5BdivisionCategoryId%5D=230). A interface exibiu as três classes relativas à média municipal, mas sem identificar a estação. A URL compartilhada não inclui parâmetro explícito de estação ou ano. A tentativa de criar GeoTIFF apresentou Ano: undefined e menu sem opção de download; não houve confirmação de arquivo gerado. A documentação oficial informa agregação 2020–2024, verão (outubro a março) e inverno (abril a setembro), com instabilidades conhecidas de download. Não atribuir estação por suposição. O produto de vegetação urbana 2010 foi informado como baixado pelo pesquisador, ainda sem validação do arquivo.
 
 ### Vegetação urbana — Coleção 11, São José dos Campos, 2022
 
