@@ -109,6 +109,8 @@ Script de exportação: [scripts/exportar_lst_landsat_gee.js](../scripts/exporta
 
 ### Validação dos GeoTIFFs Landsat — 29/12/2026
 
+> **Atenção:** LST (°C) é temperatura de superfície, não temperatura do ar. O máximo de 57,31 °C é o máximo espacial da mediana sazonal da superfície, em pixel com seis observações válidas, não uma máxima meteorológica. Veja a [distinção metodológica e regras de interpretação](analise_exposicao_termica_idosos.md#distinção-metodológica-fundamental-temperatura-da-superfície--temperatura-do-ar).
+
 Arquivos entregues pelo pesquisador em `QGIS_SJC_TIF.zip` (26.229.846 bytes, SHA-256 `6946c8e3b5bd29efc2ea1899251e6b0dfab79a56e7a3c926bacbdb9cf1158045`). Integridade ZIP confirmada; os dois arquivos SRTM contidos no ZIP correspondem byte a byte aos hashes já registrados. Os quatro rasters LST foram abertos com GDAL e têm duas bandas float32 esperadas (temperatura superficial em °C e número de observações válidas), NoData -9999, EPSG:31983, 1326 × 1809 pixels, geotransformação [386460, 30, 0, 7476540, 0, -30]. As seis grades estão alinhadas exatamente. A referência de cobertura é a máscara de 1.225.377 pixels válidos do SRTM; nenhum pixel LST válido reside fora dela.
 
 | Arquivo | Pixels LST válidos | Cobertura relativa ao SRTM | Mín °C | Máx °C | Média °C | Mediana °C | Mediana N_OBS | Pixels válidos com N_OBS < 3 |
