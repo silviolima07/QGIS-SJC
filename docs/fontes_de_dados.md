@@ -107,6 +107,30 @@ Não tratar NoData como área sem vegetação. Para juntar ao estudo, reprojetar
 
 Script de exportação: [scripts/exportar_lst_landsat_gee.js](../scripts/exportar_lst_landsat_gee.js), preparado e ainda não executado/validado. Fonte USGS via GEE: [Landsat 5 C2 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2), [Landsat 8 C2 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2), limite fixo [IBGE 2025](https://developers.google.com/earth-engine/datasets/catalog/IBGE_MUNICIPIOS_V2025). Mantém Landsat 8 sozinho em 2022 no primeiro teste para evitar combinar diferentes frequências de aquisição; Landsat 9 é alternativa a avaliar. Verão: outubro do ano anterior a março; inverno: abril a setembro. Mediana dos pixels válidos em °C, máscara QA_PIXEL bits 0–5, produto L2SP; exportação de duas bandas (LST_C, N_OBS), NoData -9999 e grade EPSG:31983 alinhada ao SRTM. O pixel exportado de 30 m não representa a resolução térmica nativa. Avaliar cobertura, número de observações, incerteza e comparabilidade de sensores antes de inferir tendências. Referência acadêmica local: Ferreira, Pereira e Labaki (2021), [DOI 10.1590/s1678-86212021000100504](https://doi.org/10.1590/s1678-86212021000100504); o script não reproduz exatamente o método do artigo. A classificação de ilhas de calor requer definição adicional de referência térmica urbana/não urbana.
 
+### Validação dos GeoTIFFs Landsat — 29/12/2026
+
+Arquivos entregues pelo pesquisador em `QGIS_SJC_TIF.zip` (26.229.846 bytes, SHA-256 `6946c8e3b5bd29efc2ea1899251e6b0dfab79a56e7a3c926bacbdb9cf1158045`). Integridade ZIP confirmada; os dois arquivos SRTM contidos no ZIP correspondem byte a byte aos hashes já registrados. Os quatro rasters LST foram abertos com GDAL e têm duas bandas float32 esperadas (temperatura superficial em °C e número de observações válidas), NoData -9999, EPSG:31983, 1326 × 1809 pixels, geotransformação [386460, 30, 0, 7476540, 0, -30]. As seis grades estão alinhadas exatamente. A referência de cobertura é a máscara de 1.225.377 pixels válidos do SRTM; nenhum pixel LST válido reside fora dela.
+
+| Arquivo | Pixels LST válidos | Cobertura relativa ao SRTM | Mín °C | Máx °C | Média °C | Mediana °C | Mediana N_OBS | Pixels válidos com N_OBS < 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SJC_LST_2010_Inverno.tif | 1225229 | 99,9879% | 14,36 | 43,40 | 24,81 | 24,96 | 3 | 11,41% |
+| SJC_LST_2022_Verao.tif | 1224791 | 99,9522% | 16,31 | 52,75 | 29,37 | 28,97 | 3 | 14,21% |
+| SJC_LST_2010_Verao.tif | 1225377 | 100,0000% | 3,94 | 57,31 | 31,63 | 31,77 | 5 | 25,04% |
+| SJC_LST_2022_Inverno.tif | 1225366 | 99,9991% | 10,55 | 39,83 | 22,79 | 22,76 | 8 | 0,02% |
+
+Estatísticas calculadas sobre toda a área municipal rasterizada, inclusive áreas rurais, sem ponderação demográfica. São estatísticas espaciais da mediana sazonal por pixel, e não médias meteorológicas do ar. O verão 2010 apresenta valores extremos (3,94–57,31 °C), merecendo controle de qualidade local. Não há pixel LST válido com zero observações. O número de observações difere entre sensores e estações; solicitar também a lista de cenas exibida no Console GEE para rastreabilidade exata (ainda não recebida).
+
+Comparação exploratória em pixels com LST válida em ambos os anos, sempre 2022 menos 2010: verão -2,26 °C (1.224.791 pixels pareados), inverno -2,02 °C (1.225.220). Com filtro exploratório de pelo menos três observações válidas em ambos os anos: verão -2,49 °C (820.522 pixels), inverno -1,97 °C (1.085.308 pixels). O limiar é provisório; não comprova qualidade suficiente ou comparabilidade climática. Essas diferenças não estabelecem tendência climática, mudança da intensidade da ilha de calor, nem redução de exposição da população. Para isolar o efeito urbano, definir referência não urbana comparável, verificar distribuição temporal das observações, qualidade da recuperação de temperatura e diferenças instrumentais; considerar séries de múltiplos anos e recortes urbanos consistentes.
+
+| Arquivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `SJC_LST_2010_Inverno.tif` | 4984373 | `84e1009cfe805621e8a997b538f7d279dd4365bf6435d6b13394b399d5a58d0f` |
+| `SJC_LST_2022_Verao.tif` | 5073303 | `183921ddb7813248c332c5dc2ab90417a655daa7fe650661c348757edb7e6633` |
+| `SJC_LST_2010_Verao.tif` | 5165137 | `c0e1af222d61116863bc0ae438e8974b7d9bfac83e4f216be1b98a86b8027866` |
+| `SJC_LST_2022_Inverno.tif` | 5505670 | `379b9f477ea4f8502617158b6af54883c1bd4b6fb308b4763437963f27e7356a` |
+
+Status do script: exportação concluída e arquivos validados estruturalmente; validação científica, definição de referência térmica e análise por setor censitário ainda pendentes.
+
 ## 4. NASA SRTM — topografia e declividade via Google Earth Engine
 
 - [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
