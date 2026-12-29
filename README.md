@@ -103,7 +103,9 @@ O relatório municipal de 2020 identificado na pesquisa anterior registra as qua
 
 ### Etapa planejada — ilhas de calor e exposição térmica da população idosa
 
-**Status:** a desenvolver (registrada em 12/12/2026).
+**Status:** rasters Landsat de 2010 e 2022 obtidos e validados estruturalmente em 29/12/2026; análise espacial e validação científica pendentes.
+
+> **Importante:** os rasters Landsat medem temperatura da superfície terrestre (LST), não temperatura do ar. A sobreposição com a população idosa indica exposição térmica ambiental potencial, não sensação térmica ou exposição individual. [Entenda a distinção metodológica](docs/analise_exposicao_termica_idosos.md#distinção-metodológica-fundamental-temperatura-da-superfície--temperatura-do-ar).
 
 Acrescentar uma camada de ilhas de calor urbanas ao mapa de densidade da população de 60 anos ou mais, relacionando os indicadores térmicos aos setores censitários do Censo 2022 e às áreas de influência das quatro Casas do Idoso.
 
@@ -115,7 +117,7 @@ Acrescentar uma camada de ilhas de calor urbanas ao mapa de densidade da popula�
 
 O produto indicará exposição potencial, não impacto comprovado na saúde. Séries históricas e integração com dados de saúde poderão ser investigadas posteriormente, após avaliação da viabilidade e da compatibilidade temporal e espacial.
 
-**Documentação da etapa:** [Análise da exposição térmica da população idosa](docs/analise_exposicao_termica_idosos.md) — objetivos, fontes de dados, roteiro, indicadores e limitações. Os arquivos térmicos ainda não foram baixados nem integrados ao projeto.
+**Documentação da etapa:** [Análise da exposição térmica da população idosa](docs/analise_exposicao_termica_idosos.md) — objetivos, fontes de dados, roteiro, indicadores e limitações. Os quatro arquivos Landsat já foram obtidos e validados estruturalmente; a integração com o projeto QGIS e os setores censitários ainda está pendente.
 
 ### Reprodução do estudo
 
