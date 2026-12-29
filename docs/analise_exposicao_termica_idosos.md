@@ -1,16 +1,35 @@
 # Análise da exposição térmica da população idosa em São José dos Campos
 
 **Registro:** 12/12/2026  
-**Status:** planejada — levantamento e validação das bases pendentes.
+**Atualização:** 29/12/2026  
+**Status:** rasters Landsat de 2010 e 2022 obtidos e validados estruturalmente; integração e validação científica pendentes.
 
 ## Objetivo
 
 Acrescentar ao projeto QGIS-SJC uma camada de ilhas de calor urbanas e cruzá-la com a distribuição da população de 60 anos ou mais e as áreas de influência das quatro Casas do Idoso (Centro, Norte, Sul e Leste). Identificar áreas de exposição térmica potencial e subsidiar a investigação de necessidades de atendimento e adaptação climática. Esta etapa é independente da definição de eventual projeto de mestrado.
 
+## Distinção metodológica fundamental: temperatura da superfície × temperatura do ar
+
+> **ATENÇÃO: todos os rasters Landsat LST do projeto representam temperatura da superfície terrestre, em °C, e não temperatura do ar.**
+
+| Variável | O que representa | Fonte típica |
+| --- | --- | --- |
+| Temperatura da superfície (LST, Land Surface Temperature) | Temperatura radiométrica estimada das superfícies observadas pelo sensor — vegetação, solo, pavimento, telhados etc. | Sensor térmico Landsat / USGS |
+| Temperatura do ar (Tar) | Temperatura atmosférica medida em condições padronizadas, normalmente por estação meteorológica | INMET, CETESB e outras estações |
+
+As duas grandezas podem diferir substancialmente no mesmo local e horário; não são intercambiáveis. O raster sazonal contém a mediana das observações válidas de LST por pixel e não a máxima diária de temperatura do ar. Os mapas, tabelas, gráficos, legendas e conclusões devem indicar explicitamente **temperatura da superfície (°C)**, período de referência e estatística adotada.
+
+**Exemplo real do projeto:** no GeoTIFF de verão de 2010 (outubro de 2009 a março de 2010), o valor máximo espacial da LST mediana sazonal foi 57,31 °C, em pixel com seis observações válidas. Onze pixels apresentaram LST igual ou superior a 55 °C. Isso não significa que a temperatura do ar atingiu 57,31 °C em São José dos Campos. A plausibilidade desse extremo deverá ser examinada nas cenas originais, na cobertura do solo e nos indicadores de qualidade do retrieval térmico. Não excluir valores apenas pela magnitude.
+
+**Aplicação à população idosa:** LST é um indicador ambiental de exposição térmica potencial, não uma medida direta da exposição individual, sensação térmica, risco clínico ou saúde. Para avaliar conforto térmico e exposição humana com maior rigor, integrar, quando disponíveis, registros de temperatura do ar, umidade, vento, radiação e sombreamento, com compatibilidade espacial e temporal. Diferenciar também LST absoluta de intensidade da ilha de calor (diferença em relação a uma referência térmica definida).
+
+Referências: [USGS Landsat 5 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2), [USGS Landsat 8 L2](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) e Ferreira, Pereira e Labaki (2021), [estudo em São José dos Campos](https://doi.org/10.1590/s1678-86212021000100504). Consulte [fontes e validações](fontes_de_dados.md) para detalhes dos arquivos.
+
 ## Bases e referências
 
 | Fonte | Informação pretendida | Situação |
 | --- | --- | --- |
+| USGS Landsat 5 e 8 / GEE | LST sazonal, 2010 e 2022 | Quatro GeoTIFFs obtidos; validação estrutural concluída |
 | [UrbVerde — USP](https://urbverde.iau.usp.br/mapa) | Temperatura da superfície e intensidade de ilhas de calor; investigar exportação e série histórica | Fonte identificada; dados locais não extraídos |
 | [MapBiomas — Classificação de ilhas de calor](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/classificacao-da-ilha-de-calor/) | Classificação térmica por setor censitário | Alternativa; verificar arquivos, período e metodologia |
 | [MapBiomas Atmosfera](https://brasil.mapbiomas.org/iniciativas-e-produtos/atmosfera/) | Séries ambientais históricas | Alternativa para etapa futura; avaliar resolução espacial |
@@ -18,7 +37,7 @@ Acrescentar ao projeto QGIS-SJC uma camada de ilhas de calor urbanas e cruzá-la
 | QGIS-SJC | Localização das quatro Casas do Idoso e buffers de 500, 1.000 e 2.000 m | Camadas existentes no projeto |
 | [UrbVerde — Coeficiente de Ilha de Calor](https://urbverde-educa.tawk.help/article/coeficiente-de-ilha-de-calor) | Referência metodológica para análise da exposição de grupos vulneráveis | Consultar e comparar antes de definir indicador |
 
-Município: São José dos Campos, código IBGE 3549904. As fontes térmicas são referências identificadas na discussão inicial; não representam arquivos já baixados, resultados locais verificados ou garantia de cobertura histórica.
+Município: São José dos Campos, código IBGE 3549904. UrbVerde e MapBiomas são fontes de referência ainda sem raster local de ilhas de calor validado. Os quatro GeoTIFFs Landsat foram obtidos e validados estruturalmente; a classificação térmica e a integração por setor ainda estão pendentes.
 
 ## Roteiro de execução
 
@@ -60,4 +79,4 @@ Os nomes novos são sugestões, não campos já criados. Um setor com alta densi
 
 ## Produto esperado
 
-Mapa temático e camada geográfica integrada, com tabela de indicadores por setor censitário, fontes, critérios, limitações e instruções para reprodução. Nenhum arquivo térmico foi incorporado nesta atualização documental.
+Mapa temático e camada geográfica integrada, com tabela de indicadores por setor censitário, fontes, critérios, limitações e instruções para reprodução. Os arquivos térmicos já foram obtidos, mas ainda não foram integrados à camada censitária.
